@@ -1,0 +1,25 @@
+timestamp,name,email,contact_type,subject,query,priority,subscribe,user_agent,ip_address
+2025-08-27 10:54:15,Tushar M,tusharmistry2022@vitbhopal.ac.in,contact,qwerty: abcd,"body is Message, and a message is body",low,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-27 11:19:15,Tushar Mistry,tusharmistry2022@vitbhopal.ac.in,feedback,qwerty123: abcd,"body is Message, and a message is body",medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 21:40:34,Abhijeet,abhi123@gmail.com,suggestion,Reg. Suggestion for Web Page Responsive.,"Hi Developers Team,
+
+I have a Suggestion for Web Responsive for Flask : with CSS media query integgration skills.
+
+kindly update me if you want to make this with implementation.
+email : devwithabhijeet@example.com.
+
+Regards,
+Abhijeet.",low,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 21:52:29,ascas,asasc@ex.com,contact,afvv,sdf,low,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 21:52:32,ascas,asasc@ex.com,contact,afvv,sdf,low,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:48:31,aqwerfg,a@gmail.comm,contact,sdfgh,qwerty qwert ghjhgfd,low,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:30,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:33,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:38,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:41,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:41,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:41,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:43,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 22:53:43,cdvs,tm@gmaill.comm,feedback,wqwbfv dfbbd,sdsfb  fdb sdfg,medium,yes,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 23:18:01,WERTGH,ERTYV@E.COM,contact,AGB DFBXFB,V G REHGND SDGSDTJ SHDFH,high,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
+2025-08-28 23:19:44,TUSHAR,ADFAF@G.COMM,feedback,ADSFAS SDGSG,SFSETSDG  HMYUMT DSFGG,low,no,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",127.0.0.1
