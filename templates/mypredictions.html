@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='modern-styles.css') }}">
+    <title>My Predictions - {{name_short_title}}</title>
+    <script src="{{ url_for('static', filename='this-script.js') }}"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="{{ url_for('index') }}" class="app-name" style="display: flex; justify-content: center; align-items: center;">
+                <img style="border-radius: 50%;margin-right: 8px;" src="{{ url_for('static', filename='Favicon-Infectious-Disease-illustration.png') }}" alt="Flowers in Chania" height="40" width="40">
+                  {{ appname }} </a>
+            <div
+            style="border-left: 3px solid #2563eb;height: 45px;">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index_form') }}" class="nav-link">Create Prediction</a></li>
+                <li><a href="{{ url_for('my_predictions') }}" class="nav-link">My Predictions</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link">About Us</a></li>
+            </ul>
+        </div>
+
+        {% if username %}
+        <div class="user-dropdown">
+            <button class="user-button" onclick="toggleDropdown()">
+                <span id="userName">{{ username }}</span>
+                <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <div class="dropdown-item">Signed in as <strong>{{ username }}</strong></div>
+                <div class="dropdown-item" id="userEmail">Email - id: {{ email }}</div>
+                <div class="dropdown-item">
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </nav>
+
+    <div class="container main-content fade-in">
+        <div class="predictions-container">
+            <div class="heading-title" style="text-align: center; margin-bottom: 2rem;">
+                <h2  >📊 My Prediction History</h2>
+                <p style="color: var(--text-secondary);">Track your health predictions and symptoms over time</p>
+            </div>
+
+            {% if predictions %}
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 1.5rem; border-radius: var(--border-radius); text-align: center;">
+                        <h3 style="color: var(--primary-dark); margin: 0; font-size: 2rem;">{{ predictions|length }}</h3>
+                        <p style="color: var(--primary-dark); margin: 0.5rem 0 0 0;">Total Predictions</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #d1fae5, #a7f3d0); padding: 1.5rem; border-radius: var(--border-radius); text-align: center;">
+                        <h3 style="color: #065f46; margin: 0; font-size: 2rem;">
+                            {% set unique_symptoms = [] %}
+                            {% for prediction in predictions %}
+                                {% for symptom in prediction.symptoms %}
+                                    {% if symptom not in unique_symptoms %}
+                                        {% set _ = unique_symptoms.append(symptom) %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% endfor %}
+                            {{ unique_symptoms|length }}
+                        </h3>
+                        <p style="color: #065f46; margin: 0.5rem 0 0 0;">Unique Symptoms</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 1.5rem; border-radius: var(--border-radius); text-align: center;">
+                        <h3 style="color: #92400e; margin: 0; font-size: 2rem;">
+                            {% if predictions %}
+                                {{ predictions[0].timestamp.split(' ')[0] }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </h3>
+                        <p style="color: #92400e; margin: 0.5rem 0 0 0;">Last Prediction</p>
+                    </div>
+                </div>
+            <br>
+            <div style="display: flex; gap: 1rem; justify-content: right; flex-wrap: wrap; margin-bottom: 2rem;">
+                <a href="{{ url_for('index_form') }}" class="btn">
+                    ➕ New Prediction
+                </a>
+                <button onclick="exportPredictions({{ predictions|tojson }})" class="btn btn-secondary">
+                    📥 Export Data
+                </button>
+                <button onclick="clearHistory()" class="btn btn-outline" style="margin-right:10px;color: var(--error); border-color: var(--error); background:red; color:white;">
+                    🗑️ Clear History
+                </button>
+            </div>
+            {% endif %}
+            {% if predictions %}
+                {% for prediction in predictions %}
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h3 style="color: var(--primary-color); margin: 0;">
+                            Prediction #{{ loop.index }}
+                        </h3>
+                        <span class="prediction-date">
+                            {{ prediction.timestamp }}
+                        </span>
+                    </div>
+
+                    {% if prediction.symptoms %}
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 0.9rem;">
+                            📋 Symptoms Reported:
+                        </h4>
+                        <div class="symptoms-list">
+                            {% for symptom in prediction.symptoms %}
+                                {% if symptom %}
+                                <span class="symptom-tag">
+                                    {{ symptom.replace('_', ' ').title() }}
+                                </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 0.9rem;">
+                            🎯 Predicted Conditions (Top {{ prediction.top_n }}):
+                        </h4>
+                        <div class="diseases-list">
+                            {% for disease in prediction.diseases %}
+                                {% if disease %}
+                                <span class="disease-tag">{{ loop.index }}. {{ disease }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="text-align: center; padding: 3rem; background: var(--surface); border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🔍</div>
+                    <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">No Predictions Yet</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                        You haven't made any health predictions yet. Start by entering your symptoms to get personalized health insights.
+                    </p>
+                    <a href="{{ url_for('index') }}" class="btn">
+                        🩺 Make Your First Prediction
+                    </a>
+                </div>
+            {% endif %}
+
+            <div style="display: flex; justify-content: space-between;">
+            </div>
+        </div>
+    </div>
+<br><br>
+   <footer class="site-footer">
+        <div class="footer-content"><br><br>
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>🏥 About {{name_short_title}}</h3>
+                    <p style="text-align:justify;">We are a team of dedicated individuals working to provide valuable predictions and insights into various diseases based on symptoms input. Our goal is to improve healthcare outcomes and empower individuals to make informed decisions about their health.</p>
+  <a href="#" title="LinkedIn">
+                           <p style="display: inline-flex;align-items: center;justify-content: center;margin-top:0.6rem;letter-spacing:2.5px;">
+                           <img style="margin-right:4px;" src="https://www.svgrepo.com/show/157006/linkedin.svg" height="22.5" width="22.5">
+                                 LinkedIn
+                            </p>
+                        </a>
+                        <a style="color:transparent;height:rem;">_</a>
+                        <a style="border-left: 3px solid #2563eb;color:transparent;height:2rem;font-size:2rem;">_</a>
+                        <a href="#" title="Github">
+                           <p style="display: inline-flex;align-items: center;justify-content: center;margin-top:0.6rem;letter-spacing:2.5px;">
+                           <img style="margin-right:4px;" src="https://www.svgrepo.com/show/512317/github-142.svg" height="22.5" width="22.5">
+                                 Github
+                            </p>
+                        </a>
+
+                </div>
+
+                <div class="footer-section" style="padding-left:45px;">
+                    <h3>🔗 Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">🏠 Home</a></li>
+                        <li><a href="{{ url_for('index_form') }}">➕ Create New Prediction</a></li>
+                        <li><a href="{{ url_for('my_predictions') }}">📊 My Predictions</a></li>
+                        <li><a href="{{ url_for('about') }}">ℹ️ About Us</a></li>
+                        <li> <p style="font-size:0%;">.</p></li>
+                        <li> <p style="font-size:0%;">.</p></li>
+                        <li><a href="{{ url_for('contact') }}">📞 Contact Support</a></li>
+                        <li><a href="#">📋 Terms of Service</a></li>
+                        <li><a href="#">🔒 Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>📍 Contact Information</h3>
+                    <p>📧 Email:<br> <a href="mailto:mistrytushar07@gmail.com">mistrytushar07@gmail.com</a></p><p style="font-size:0%;">.</p>
+                    <p>📱 Phone:<br> +91 987-654-3210</p><p style="font-size:0%;">.</p>
+                    <p>🏢 Address: <br>Academic Office, VIT Bhopal University,<br>
+                       Bhopal, Madhya Pradesh, India</p><p style="font-size:0%;">.</p>
+                </div>
+            </div>
+<br>
+            <div class="disclaimer-box">
+                <h4>⚠️ Important Medical Disclaimer</h4>
+                <p style="text-align:justify; color: #dfdfdf">This application is for informational and educational purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition. Never disregard professional medical advice or delay in seeking it because of something you have read on this application.</p>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright-info">
+                    <p style="font-size:1rem;"><br>
+                        &copy; 2023 {{name_short_title}} - Healthcare Improvements Platform. All rights reserved. | Powered by NAMETAG</p>
+                </div>
+
+                <p style="margin-top: 1rem; color: #d1d5db; font-size: 0.9rem;">
+                    Version {{ver}} | Last Updated: {{updatedOn}} |
+                    <a href="{{ url_for('contact') }}" style="color: #93c5fd;">Report Issues</a> |
+                    <a href="{{ url_for('contact') }}" style="color: #93c5fd;">Suggest Features</a>
+                </p>
+                <p style="margin-top: 1rem; color: #d1d5db; font-size: 0.9rem;">
+                    <a href="https://www.python.org/" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        Python</a> |
+                    <a href="https://www.google.com/search?q=machine+learning&rlz=1C1VDKB_enIN988IN988&oq=MAchine&gs_lcrp=EgZjaHJvbWUqDwgBEAAYQxixAxiABBiKBTIMCAAQRRg5GLEDGIAEMg8IARAAGEMYsQMYgAQYigUyCggCEAAYsQMYgAQyBwgDEAAYgAQyBwgEEAAYgAQyCggFEAAYsQMYgAQyBggGEEUYPTIGCAcQRRhB0gEIMzU1NmowajSoAgCwAgA&sourceid=chrome&ie=UTF-8" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        Machine Learning</a> |
+                    <a href="https://flask.palletsprojects.com" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        Flask</a> |
+                    <a href="https://www.google.com/search?q=html+css&sca_esv=71a2141a21d8c97d&rlz=1C1VDKB_enIN988IN988&sxsrf=AE3TifMumyHis7wMC95WamCUIAtFR_neXg%3A1756302710342&ei=dg2vaKzfFOrdseMP2722-A4&ved=0ahUKEwis8qu5kauPAxXqbmwGHdueDe8Q4dUDCBA&uact=5&oq=html+css&gs_lp=Egxnd3Mtd2l6LXNlcnAiCGh0bWwgY3NzMgUQABiABDIFEAAYgAQyCBAAGIAEGLEDMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyBRAAGIAEMggQABiABBixA0ixL1CHKVjRLnACeAGQAQCYAcUBoAGFBKoBAzAuM7gBA8gBAPgBAZgCBaACsgTCAgcQIxiwAxgnwgIKEAAYsAMY1gQYR8ICChAjGIAEGCcYigXCAg0QABiABBixAxhDGIoFwgIKEAAYgAQYQxiKBcICDhAAGIAEGLEDGIMBGIoFwgILEAAYgAQYsQMYgwGYAwCIBgGQBgqSBwUyLjIuMaAHhxOyBwUwLjIuMbgHmwTCBwUyLTQuMcgHJQ&sclient=gws-wiz-serp" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        HTML5/CSS3</a> |
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        JavaScript</a> |
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" style="color: #93c5fd; font-size: 0.75rem;">
+                        Responsive Design</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='modern-styles.css') }}">
+    <title>Login - Health-Care Improvements</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="auth-container fade-in">
+        <h2>🏥 Welcome Back</h2>
+        <p style="text-align: center; color: #6b7280; margin-bottom: 2rem;">Sign in to your account to continue</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required
+                       placeholder="Enter your username"
+                       autocomplete="username"
+                       value="{{ request.form.username if request.form.username else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required
+                       placeholder="Enter your password"
+                       autocomplete="current-password">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+                    <div>
+                        <input type="checkbox" id="showPassword" onchange="togglePassword()">
+                        <label for="showPassword" style="display: inline; margin-left: 0.2rem; font-size: 0.85rem; color: #4b5563;">Show password</label>
+                    </div>
+                    <div style="text-align: right;">
+                        <a href="{{url_for('forget_password')}}" style="font-size: 0.85rem; color: #2563eb; text-decoration: none;backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); ">Forget Password?</a>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 0rem; margin-bottom: 1rem;" id="loginBtn">
+                🔑 Sign In
+            </button>
+        </form>
+        <div style="text-align: center;">
+            <p style="color: #6b7280;">Don't have an account?</p>
+            <a href="{{ url_for('register') }}" class="btn btn-outline" style="margin-top: 0.5rem; text-decoration: none;">
+                ➕ Create Account
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Auto-hide flash messages
+        setTimeout(function() {
+            const flashMessages = document.querySelectorAll('.flash-message');
+            flashMessages.forEach(function(message) {
+                message.style.opacity = '0';
+                setTimeout(function() {
+                    message.remove();
+                }, 300);
+            });
+        }, 5000);
+
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const checkbox = document.getElementById('showPassword');
+            passwordField.type = checkbox.checked ? 'text' : 'password';
+        }
+
+        // Form submission with loading state
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('loginBtn');
+            submitBtn.innerHTML = '⏳ Signing in...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                if (submitBtn.disabled) {
+                    submitBtn.innerHTML = '🔑 Sign In';
+                    submitBtn.disabled = false;
+                }
+            }, 5000);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('username').focus();
+        });
+    </script>
+</body>
+</html>
